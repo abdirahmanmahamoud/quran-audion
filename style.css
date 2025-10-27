@@ -102,3 +102,44 @@ body {
 .timer span {
   font-size: 13px;
 }
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 40px 0 5px 0;
+}
+.controls i {
+  cursor: pointer;
+  font-size: 20px;
+  background-color: #2d419a;
+  background-clip: text;
+  user-select: none;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.controls i:nth-child(2),
+.controls i:nth-child(4) {
+  font-size: 23px;
+}
+.controls #backward {
+  margin-right: -13px;
+}
+.controls #next {
+  margin-left: -13px;
+}
+.controls .play-puse {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #dfdbdb;
+  box-shadow: 0px 0px 5px var(#465288);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.play-puse {
+  width: 43px;
+  height: 43px;
+  border-radius: inherit;
+  background-color: #2d419a;
+}
