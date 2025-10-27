@@ -62,3 +62,43 @@ body {
   font-size: 18px;
   font-weight: 300;
 }
+.progress-area {
+  width: 100%;
+  height: 6px;
+  background-color: #dddd;
+  border-radius: 50px;
+  cursor: pointer;
+}
+.progress-area .progress-bar {
+  width: 45%;
+  height: inherit;
+  border-radius: inherit;
+  background-color: #2d419a;
+  position: relative;
+}
+.progress-bar::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: inherit;
+  background-color: #000;
+  top: 50%;
+  right: -5%;
+  transform: translateY(-50%);
+  background: inherit;
+  opacity: 0;
+  transform: opacity 0.2s ease;
+}
+.progress-area:hover .progress-bar::before {
+  opacity: 1;
+}
+.timer {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.timer span {
+  font-size: 13px;
+}
