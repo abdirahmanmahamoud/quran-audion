@@ -7,6 +7,8 @@ let nameAudio = document.querySelector('.name')
 let surahAudio = document.querySelector('#surahAudio')
 let playBtn = document.querySelector('.play-puse')
 let container = document.querySelector('.container')
+let progressBar = document.querySelector('.progress-bar')
+let progressArea = document.querySelector('.progress-area')
 
 let suraNumber = 1
 
@@ -89,4 +91,21 @@ ul.addEventListener('click', (e) =>{
     getSurahInfo(id,true)
     listBtn.click()
   }
+})
+
+surahAudio.addEventListener('timeupdate', () => {
+  let current = surahAudio.currentTime
+  let duration = surahAudio.duration
+  let progressWidth = current / duration * 100
+  progressBar.style.width = `${progressWidth}%`
+})
+
+progressArea.addEventListener('click', (e) => {
+  let duration = surahAudio.duration
+  let progressWidth = progressArea.clientWidth
+  let clickedOffsetX = e.offsetX
+  let newTime = (clickedOffsetX / progressWidth) * duration
+
+  surahAudio.currentTime = newTime
+  play()
 })
