@@ -11,6 +11,8 @@ let progressBar = document.querySelector('.progress-bar')
 let progressArea = document.querySelector('.progress-area')
 let durationTime = document.querySelector('.duration')
 let currentTime = document.querySelector('.current')
+let backward = document.querySelector('#backward')
+let next = document.querySelector('#next')
 
 let suraNumber = 1
 
@@ -141,4 +143,18 @@ progressArea.addEventListener('click', (e) => {
 
   surahAudio.currentTime = newTime
   play()
+})
+
+backward.addEventListener('click', () => {
+  if(suraNumber !== 1){
+    suraNumber--
+    getSurahInfo(suraNumber,true)
+  }
+})
+
+next.addEventListener('click', () => {
+  if(suraNumber !== 114){
+    suraNumber++
+    getSurahInfo(suraNumber,true)
+  }
 })
