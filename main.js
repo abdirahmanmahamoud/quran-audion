@@ -13,6 +13,7 @@ let durationTime = document.querySelector('.duration')
 let currentTime = document.querySelector('.current')
 let backward = document.querySelector('#backward')
 let next = document.querySelector('#next')
+let repeat = document.querySelector('#repeat')
 
 let suraNumber = 1
 
@@ -155,6 +156,22 @@ backward.addEventListener('click', () => {
 next.addEventListener('click', () => {
   if(suraNumber !== 114){
     suraNumber++
+    getSurahInfo(suraNumber,true)
+  }
+})
+
+repeat.addEventListener('click', () => {
+  if(repeat.classList[1] === 'fa-redo'){
+    repeat.classList = 'fas fa-sync'
+  }else{
+    repeat.classList = 'fas fa-redo'
+  }
+})
+
+surahAudio.addEventListener('ended', () => {
+   if(repeat.classList[1] === 'fa-redo'){
+    next.click()
+  }else{
     getSurahInfo(suraNumber,true)
   }
 })
