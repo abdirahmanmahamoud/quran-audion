@@ -47,7 +47,7 @@ const getAllSurah = async () => {
 
 getAllSurah();
 
-const getSurahInfo = async (num,role) =>{
+const getSurahInfo = async (num,role,progress) =>{
  const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}`);
   const data = await res.json(); 
   
@@ -69,9 +69,25 @@ const getSurahInfo = async (num,role) =>{
   if(role){
     play()
   }
+
+  if(progress !== 0){
+    surahAudio.currentTime = progress
+  }
+  suraNumber = num
+  let jsonData = {
+    surah: num,
+    progress: progress || 0
+  }
+  localStorage.setItem('surah',JSON.stringify(jsonData))
 }
 
-getSurahInfo(suraNumber,false)
+getSurahInfo(suraNumber,false,0)
+
+let localData = JSON.parse(localStorage.getItem('surah'))
+if(localData){
+  suraNumber = localData.surah
+  getSurahInfo(suraNumber,false,localData.progress)
+}
 
 playBtn.addEventListener('click', () => {
   let isPlaying = container.classList.contains('play')
@@ -93,7 +109,7 @@ const pause = () => {
 ul.addEventListener('click', (e) =>{
   if(e.target.classList.contains('surah')){
     let id =e.target.parentElement.children[1].innerText
-    getSurahInfo(id,true)
+    getSurahInfo(id,true,0)
     listBtn.click()
   }
 })
@@ -134,6 +150,12 @@ surahAudio.addEventListener('timeupdate', () => {
   }
 
   currentTime.innerHTML = `${currentHour == 0 ? '' : `${currentHour}:`}${currentMin}:${currentSec}`
+
+    let jsonData = {
+    surah: suraNumber,
+    progress: current
+  }
+  localStorage.setItem('surah',JSON.stringify(jsonData))
 })
 
 progressArea.addEventListener('click', (e) => {
@@ -149,14 +171,14 @@ progressArea.addEventListener('click', (e) => {
 backward.addEventListener('click', () => {
   if(suraNumber !== 1){
     suraNumber--
-    getSurahInfo(suraNumber,true)
+    getSurahInfo(suraNumber,true,0)
   }
 })
 
 next.addEventListener('click', () => {
   if(suraNumber !== 114){
     suraNumber++
-    getSurahInfo(suraNumber,true)
+    getSurahInfo(suraNumber,true,0)
   }
 })
 
@@ -172,6 +194,6 @@ surahAudio.addEventListener('ended', () => {
    if(repeat.classList[1] === 'fa-redo'){
     next.click()
   }else{
-    getSurahInfo(suraNumber,true)
+    getSurahInfo(suraNumber,true,0)
   }
 })
