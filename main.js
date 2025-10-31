@@ -9,6 +9,8 @@ let playBtn = document.querySelector('.play-puse')
 let container = document.querySelector('.container')
 let progressBar = document.querySelector('.progress-bar')
 let progressArea = document.querySelector('.progress-area')
+let durationTime = document.querySelector('.duration')
+let currentTime = document.querySelector('.current')
 
 let suraNumber = 1
 
@@ -98,6 +100,37 @@ surahAudio.addEventListener('timeupdate', () => {
   let duration = surahAudio.duration
   let progressWidth = current / duration * 100
   progressBar.style.width = `${progressWidth}%`
+
+  surahAudio.addEventListener('loadeddata', () => {
+    let audioDuration = surahAudio.duration
+    let totalMin = Math.floor((audioDuration / 60) % 60)
+    let totalSec = Math.floor(audioDuration % 60)
+    let totalHour = Math.floor(audioDuration / 60 /60)
+
+    if (totalMin < 10) {
+      totalMin = `0${totalMin}`
+    }
+
+    if (totalSec < 10) {
+      totalSec = `0${totalSec}`
+    }
+
+    durationTime.innerHTML = `${totalHour == 0 ? '' : `${totalHour}:`}${totalMin}:${totalSec}`
+  })
+
+  let currentMin = Math.floor((current / 60) % 60)
+  let currentSec = Math.floor(current % 60)
+  let currentHour = Math.floor(current / 60 /60)
+
+  if (currentMin < 10) {
+    currentMin = `0${currentMin}`
+  }
+
+  if (currentSec < 10) {
+    currentSec = `0${currentSec}`
+  }
+
+  currentTime.innerHTML = `${currentHour == 0 ? '' : `${currentHour}:`}${currentMin}:${currentSec}`
 })
 
 progressArea.addEventListener('click', (e) => {
