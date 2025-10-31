@@ -40,7 +40,7 @@ const getAllSurah = async () => {
 
 getAllSurah();
 
-const getSurahInfo = async (num) =>{
+const getSurahInfo = async (num,role) =>{
  const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}`);
   const data = await res.json(); 
   
@@ -58,9 +58,13 @@ const getSurahInfo = async (num) =>{
   }
 
   surahAudio.src = `https://server11.mp3quran.net/a_jbr/${number}.mp3`
+
+  if(role){
+    play()
+  }
 }
 
-getSurahInfo(suraNumber)
+getSurahInfo(suraNumber,false)
 
 playBtn.addEventListener('click', () => {
   let isPlaying = container.classList.contains('play')
@@ -78,3 +82,11 @@ const pause = () => {
   playBtn.querySelector('i').classList = 'fas fa-play'
   surahAudio.pause()
 }
+
+ul.addEventListener('click', (e) =>{
+  if(e.target.classList.contains('surah')){
+    let id =e.target.parentElement.children[1].innerText
+    getSurahInfo(id,true)
+    listBtn.click()
+  }
+})
