@@ -5,6 +5,8 @@ let ul = document.querySelector("ul");
 let suraName = document.querySelector('.sura')
 let nameAudio = document.querySelector('.name')
 let surahAudio = document.querySelector('#surahAudio')
+let playBtn = document.querySelector('.play-puse')
+let container = document.querySelector('.container')
 
 let suraNumber = 1
 
@@ -59,3 +61,20 @@ const getSurahInfo = async (num) =>{
 }
 
 getSurahInfo(suraNumber)
+
+playBtn.addEventListener('click', () => {
+  let isPlaying = container.classList.contains('play')
+  isPlaying ? pause() : play()
+})
+
+const play = () =>{
+  container.classList.add('play')
+  playBtn.querySelector('i').classList = 'fas fa-pause'
+  surahAudio.play()
+}
+
+const pause = () => {
+  container.classList.remove('play')
+  playBtn.querySelector('i').classList = 'fas fa-play'
+  surahAudio.pause()
+}
